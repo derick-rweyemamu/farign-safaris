@@ -858,7 +858,7 @@
         $waRaw = $companySetting?->whatsapp_number ?: ($companySetting?->phone ?: ' ');
         $waClean = preg_replace('/[^0-9]/', '', $waRaw);
         $companyName = $companySetting?->company_name ?? config('app.name', ' ');
-        $waMessage = rawurlencode("Hello! Welcome to our {$companyName} !  Thank you for reaching out to us. We’re happy to help you plan an unforgettable safari adventure. Feel free to ask us about our safari packages, destinations, prices, or customized tours. We look forward to helping you plan your dream safari!");
+        $waMessage = rawurlencode("Hello {$companyName} ! I am interested in booking a safari with you. I would love to receive more information about your safari packages, destinations, itineraries and prices. Could you please assist me? Thank you!");
     @endphp
 
     <aside id="floating-whatsapp" aria-label="{{ __('Chat on WhatsApp') }}"
