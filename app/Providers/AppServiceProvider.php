@@ -101,7 +101,7 @@ class AppServiceProvider extends ServiceProvider
                     'footerLegal',
                     'companySetting'
                 ));
-            } catch (\Exception $e) {
+            } catch (\Throwable $e) {
                 // Fallback: provide empty collections so views don't crash
                 $view->with([
                     'headerMenu' => collect(),
