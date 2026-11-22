@@ -25,6 +25,7 @@
 
     <!-- Styles / Scripts -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <x-recaptcha-script />
 
     <!-- Page Builder Styles (GrapesJS blocks: accordion, hero, etc.) -->
     <link rel="stylesheet" href="{{ asset('css/pagebuilder.css') }}?v={{ file_exists(public_path('css/pagebuilder.css')) ? filemtime(public_path('css/pagebuilder.css')) : time() }}">
@@ -91,9 +92,9 @@
                             {{ $companySetting?->phone ?? '' }}
                         </a>
                         <a href="mailto:{{ $companySetting?->email ?? ' ' }}"
-                            class="flex items-center gap-2 text-gray-600 hover:text-black text-[11px] font-semibold tracking-[0.08em] transition-colors uppercase whitespace-nowrap">
+                            class="flex items-center gap-2 text-gray-600 hover:text-black text-[11px] font-semibold tracking-[0.08em] transition-colors lowercase whitespace-nowrap">
                             <x-icon name="envelope" class="w-3.5 h-3.5 text-gray-400" />
-                            {{ $companySetting?->email ?? '' }}
+                            {{ strtolower($companySetting?->email ?? '') }}
                         </a>
                     </div>
 
@@ -563,10 +564,10 @@
                                 <div class="w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.2);">
                                     <x-icon name="envelope" class="w-3.5 h-3.5 text-[#fbb158]" />
                                 </div>
-                                <span class="text-[11.5px] font-light transition-colors duration-150 truncate" style="color: rgba(255,255,255,0.7); font-family: 'Lora', Georgia, serif;"
+                                <span class="text-[11.5px] font-light transition-colors duration-150 truncate lowercase" style="color: rgba(255,255,255,0.7); font-family: 'Lora', Georgia, serif;"
                                     onmouseover="this.style.color='#fbb158'"
                                     onmouseout="this.style.color='rgba(255,255,255,0.7)'">
-                                    {{ $companySetting->email }}
+                                    {{ strtolower($companySetting->email) }}
                                 </span>
                             </a>
                         @endif

@@ -75,6 +75,12 @@ class GeneralSetting extends Settings
     // security
     public bool $force_2fa;
 
+    // Google reCAPTCHA v3
+    public bool $recaptcha_enabled;
+    public ?string $recaptcha_site_key;
+    public ?string $recaptcha_secret_key;
+    public float $recaptcha_score;
+
     // Meta Lead Ads Integration
     public ?string $meta_app_id;
     public ?string $meta_app_secret;

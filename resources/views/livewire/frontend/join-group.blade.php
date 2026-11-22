@@ -61,7 +61,7 @@
                                 </p>
                             </div>
 
-                            <form wire:submit.prevent="submit" class="space-y-4">
+                            <form wire:submit.prevent="getRecaptchaToken('join_group').then(t => { $wire.set('recaptcha_token', t, false); $wire.submit(); })" class="space-y-4">
                                 <div class="grid grid-cols-1 gap-4">
                                     <!-- Full Name -->
                                     <div>
@@ -151,6 +151,10 @@
                                         </span>
                                     </div>
                                 </div>
+
+                                @error('recaptcha_token')
+                                    <p class="text-red-500 text-xs mt-1 text-center bg-red-50 dark:bg-red-900/20 p-2 rounded border border-red-200 dark:border-red-800">{{ $message }}</p>
+                                @enderror
 
                                 <!-- Submit Button -->
                                 <button type="submit" wire:loading.attr="disabled"

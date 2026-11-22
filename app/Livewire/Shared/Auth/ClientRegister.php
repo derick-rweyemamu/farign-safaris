@@ -22,10 +22,12 @@ class ClientRegister extends Component
     public string $password          = '';
     public string $salutation        = '';
     public string $password_confirmation = '';
+    public string $recaptcha_token   = '';
 
     protected function rules(): array
     {
         return [
+            'recaptcha_token' => [new \App\Rules\Recaptcha('client_register')],
             'salutation'    => ['required', \Illuminate\Validation\Rule::enum(\App\Enums\Salutation::class)],
             'name'          => 'required|string|max:100',
             'email'         => 'required|email|unique:users,email',

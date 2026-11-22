@@ -96,6 +96,10 @@ class CompanySettings extends Component
 
     // Security Settings
     public bool $force_2fa = false;
+    public bool $recaptcha_enabled = false;
+    public ?string $recaptcha_site_key = '';
+    public ?string $recaptcha_secret_key = '';
+    public float $recaptcha_score = 0.5;
 
     // Meta Lead Ads Integration
     public ?string $meta_app_id = '';
@@ -176,6 +180,10 @@ class CompanySettings extends Component
 
         // Security Settings
         $this->force_2fa = $settings->force_2fa;
+        $this->recaptcha_enabled = $settings->recaptcha_enabled ?? false;
+        $this->recaptcha_site_key = $settings->recaptcha_site_key ?? '';
+        $this->recaptcha_secret_key = $settings->recaptcha_secret_key ?? '';
+        $this->recaptcha_score = (float) ($settings->recaptcha_score ?? 0.5);
 
         // Meta Lead Ads
         $this->meta_app_id = $settings->meta_app_id;
@@ -393,14 +401,22 @@ class CompanySettings extends Component
     public function saveSecurity(GeneralSetting $settings): void
     {
         $this->validate([
-            'force_2fa' => 'boolean',
+            'force_2fa'             => 'boolean',
+            'recaptcha_enabled'     => 'boolean',
+            'recaptcha_site_key'    => 'nullable|string|max:255',
+            'recaptcha_secret_key'  => 'nullable|string|max:255',
+            'recaptcha_score'       => 'nullable|numeric|min:0.1|max:1.0',
         ]);
 
         $settings->force_2fa = $this->force_2fa;
+        $settings->recaptcha_enabled = $this->recaptcha_enabled;
+        $settings->recaptcha_site_key = $this->recaptcha_site_key ? trim($this->recaptcha_site_key) : null;
+        $settings->recaptcha_secret_key = $this->recaptcha_secret_key ? trim($this->recaptcha_secret_key) : null;
+        $settings->recaptcha_score = $this->recaptcha_score ?: 0.5;
         $settings->save();
 
-        ActivityLog::record('settings.security', "Security settings updated");
-        $this->dispatch('notify', message: __('Security settings updated successfully!'), type: 'success');
+        ActivityLog::record('settings.security', "Security & reCAPTCHA settings updated");
+        $this->dispatch('notify', message: __('Security and reCAPTCHA settings updated successfully!'), type: 'success');
     }
 
     public function saveSocial(GeneralSetting $settings): void

@@ -22,7 +22,7 @@
         </div>
 
         <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3px] p-8 shadow-2xl">
-            <form wire:submit="register" class="space-y-4">
+            <form wire:submit.prevent="getRecaptchaToken('client_register').then(t => { $wire.set('recaptcha_token', t, false); $wire.register(); })" class="space-y-4">
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="sm:col-span-2">
@@ -84,6 +84,10 @@
                             placeholder="{{ __('Repeat password') }}">
                     </div>
                 </div>
+
+                @error('recaptcha_token')
+                    <p class="text-red-400 text-xs mt-1 text-center bg-red-500/10 p-2 rounded border border-red-500/20">{{ $message }}</p>
+                @enderror
 
                 <button type="submit" class="btn-primary w-full justify-center !py-3.5 !text-base gap-2 mt-4"
                     wire:loading.attr="disabled">

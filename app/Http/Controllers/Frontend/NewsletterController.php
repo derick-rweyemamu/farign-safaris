@@ -20,6 +20,7 @@ class NewsletterController extends Controller
         }
 
         $request->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('newsletter_subscribe')],
             'email' => 'required|email:rfc,dns|max:255',
         ]);
 

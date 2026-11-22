@@ -25,6 +25,7 @@ class JoinGroup extends Component
     public $country_id = '';
     public int $seats = 1;
     public string $additional_information = '';
+    public string $recaptcha_token = '';
 
     public function mount(GroupTour $groupTour)
     {
@@ -50,6 +51,7 @@ class JoinGroup extends Component
         $maxSeatsRule = $this->groupTour->available_seats !== null ? '|max:' . $this->groupTour->available_seats : '';
         
         $this->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('join_group')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'required|string|max:50',

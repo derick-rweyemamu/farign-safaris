@@ -27,6 +27,7 @@ class KilimanjaroCalculator extends Component
     public string $email = '';
     public string $phone = '';
     public bool $leadSubmitted = false;
+    public string $recaptcha_token = '';
 
     // Customizable content properties
     public ?string $customTitle = null;
@@ -145,6 +146,7 @@ class KilimanjaroCalculator extends Component
     public function submitLead()
     {
         $this->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('calculator_lead')],
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255',
             'phone' => 'nullable|string|max:50',

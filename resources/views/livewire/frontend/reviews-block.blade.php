@@ -118,7 +118,7 @@
                         </div>
                     </div>
                 @else
-                    <form wire:submit="submitReview" class="space-y-3.5 text-xs">
+                    <form wire:submit.prevent="getRecaptchaToken('submit_review').then(t => { $wire.set('recaptcha_token', t, false); $wire.submitReview(); })" class="space-y-3.5 text-xs">
                         <!-- Rating Selector -->
                         <div>
                             <label class="block font-bold text-gray-300 mb-1.5">{{ __('Your Rating') }} *</label>
@@ -174,6 +174,10 @@
                                 class="w-full px-3 py-2 bg-white/5 border border-white/15 rounded-[3px] text-white placeholder-gray-500 focus:outline-none focus:border-[#CA9A2E]"></textarea>
                             @error('newContent') <span class="text-red-400 text-[10px]">{{ $message }}</span> @enderror
                         </div>
+
+                        @error('recaptcha_token')
+                            <p class="text-red-400 text-[10px] text-center bg-red-500/10 p-2 rounded border border-red-500/20">{{ $message }}</p>
+                        @enderror
 
                         <div class="flex justify-end gap-3 pt-3 border-t border-white/10">
                             <button type="button" wire:click="closeAddModal"

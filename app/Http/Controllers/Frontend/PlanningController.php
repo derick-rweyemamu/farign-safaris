@@ -15,6 +15,7 @@ class PlanningController extends Controller
     public function submit(Request $request, GeneralSetting $settings)
     {
         $validated = $request->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('planning_submit')],
             'adults'       => 'required|integer|min:1|max:50',
             'children'     => 'required|integer|min:0|max:50',
             'arrival_date' => 'required|date|after:today',

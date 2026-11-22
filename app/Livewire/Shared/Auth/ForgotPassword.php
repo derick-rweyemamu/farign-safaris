@@ -12,10 +12,12 @@ use Illuminate\Support\Facades\Password;
 class ForgotPassword extends Component
 {
     public $email = '';
+    public string $recaptcha_token = '';
 
     public function sendResetLink()
     {
         $this->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('forgot_password')],
             'email' => 'required|email|exists:users,email'
         ], [
             'email.exists' => 'We could not find a user with that email address.'

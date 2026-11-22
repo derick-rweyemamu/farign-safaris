@@ -169,19 +169,21 @@
                             <div>
                                 {{-- Tagline --}}
                                 @if(!empty($destination->tagline))
-                                    <p class="text-brand-primary text-[11px] font-semibold tracking-[0.15em] uppercase mb-2">
-                                        {{ $destination->tagline }}
+                                    <p class="text-gray-400 dark:text-gray-500 font-normal tracking-normal normal-case mb-1.5"
+                                       style="font-size: 13px !important; line-height: 1.4 !important;">
+                                        {{ ucfirst(mb_strtolower($destination->tagline)) }}
                                     </p>
                                 @elseif($destination->city?->country)
-                                    <p class="text-brand-primary text-[11px] font-semibold tracking-[0.15em] uppercase mb-2">
+                                    <p class="text-gray-400 dark:text-gray-500 font-normal tracking-normal normal-case mb-1.5"
+                                       style="font-size: 13px !important; line-height: 1.4 !important;">
                                         {{ $destination->city->country->name }}
                                     </p>
                                 @endif
 
 
                                 {{-- Destination Name --}}
-                                <h2 class="text-gray-900 dark:text-white text-xl md:text-[22px] font-bold leading-tight mb-3"
-                                    style="font-family: 'Playfair Display', Georgia, serif;">
+                                <h2 class="text-gray-900 dark:text-white font-bold leading-tight mb-2.5"
+                                    style="font-family: 'Playfair Display', Georgia, serif; font-size: 18px !important;">
                                     {{ strtoupper($destination->name) }}
                                 </h2>
 

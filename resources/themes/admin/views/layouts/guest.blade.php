@@ -16,6 +16,7 @@
     @endif
 
     @vite(['resources/themes/admin/assets/css/app.css', 'resources/themes/admin/assets/js/app.js'])
+    <x-recaptcha-script />
     @livewireStyles
 </head>
 

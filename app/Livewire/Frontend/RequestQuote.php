@@ -37,6 +37,7 @@ class RequestQuote extends Component
     public array $available_extra_activities = [];
     public array $selected_extra_activities = [];
     public string $currency_symbol = '$';
+    public string $recaptcha_token = '';
 
     public function mount(Tour $tour)
     {
@@ -86,6 +87,7 @@ class RequestQuote extends Component
 
         if ($isLoggedIn) {
             $this->validate([
+                'recaptcha_token' => [new \App\Rules\Recaptcha('request_quote')],
                 'start_date' => 'required|date|after_or_equal:today',
                 'end_date' => 'required|date|after_or_equal:start_date',
                 'adults' => 'required|integer|min:1',
@@ -96,6 +98,7 @@ class RequestQuote extends Component
             ]);
         } else {
             $this->validate([
+                'recaptcha_token' => [new \App\Rules\Recaptcha('request_quote')],
                 'name' => 'required|string|max:255',
                 'email' => 'required|email|max:255',
                 'phone' => 'required|string|max:50',

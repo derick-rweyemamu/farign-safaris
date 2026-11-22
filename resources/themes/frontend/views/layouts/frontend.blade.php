@@ -26,6 +26,7 @@
 
     <!-- Styles / Scripts -->
     @vite(['resources/themes/frontend/assets/css/app.css', 'resources/themes/frontend/assets/js/app.js'])
+    <x-recaptcha-script />
 
     <!-- GrapesJS Custom Styles -->
     <style>
@@ -68,10 +69,10 @@
                         {{ $companySetting?->phone ?? '' }}
                     </a>
                     <a href="mailto:{{ $companySetting?->email ?? ' ' }}"
-                        class="flex items-center gap-1.5 text-white/65 hover:text-[#fbb158] text-[12px] font-light tracking-[0.02em] transition-colors"
+                        class="flex items-center gap-1.5 text-white/65 hover:text-[#fbb158] text-[12px] font-light tracking-[0.02em] transition-colors lowercase"
                         style="font-family: 'Lora', Georgia, serif;">
                         <x-icon name="envelope" class="w-3.5 h-3.5 text-[#fbb158]" />
-                        {{ $companySetting?->email ?? '' }}
+                        {{ strtolower($companySetting?->email ?? '') }}
                     </a>
                 </div>
                 <div class="flex items-center gap-4">

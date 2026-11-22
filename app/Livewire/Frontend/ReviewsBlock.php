@@ -30,6 +30,7 @@ class ReviewsBlock extends Component
     public string $newContent = '';
     public string $newTripType = '';
     public bool $submitSuccess = false;
+    public string $recaptcha_token = '';
 
     public function mount(
         ?string $platform = 'all',
@@ -88,6 +89,7 @@ class ReviewsBlock extends Component
     public function submitReview(): void
     {
         $this->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('submit_review')],
             'newAuthorName' => 'required|string|max:255',
             'newAuthorLocation' => 'nullable|string|max:255',
             'newRating' => 'required|numeric|min:1|max:5',

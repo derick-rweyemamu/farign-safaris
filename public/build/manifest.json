@@ -4,7 +4,7 @@
     "name": "module.esm"
   },
   "resources/css/app.css": {
-    "file": "assets/app-zSlAga99.css",
+    "file": "assets/app-CzHOfsIx.css",
     "name": "app",
     "names": [
       "app.css"
@@ -13,7 +13,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BuZt_z0w.js",
+    "file": "assets/app-Qz6CI709.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -31,7 +31,7 @@
     ]
   },
   "resources/themes/admin/assets/css/app.css": {
-    "file": "assets/app-DaXwQnTH.css",
+    "file": "assets/app-DpK5iDHz.css",
     "name": "app",
     "names": [
       "app.css"
@@ -49,7 +49,7 @@
     ]
   },
   "resources/themes/frontend/assets/css/app.css": {
-    "file": "assets/app-DwvYR7b-.css",
+    "file": "assets/app-CjMDFvOI.css",
     "name": "app",
     "names": [
       "app.css"
@@ -58,7 +58,7 @@
     "isEntry": true
   },
   "resources/themes/frontend/assets/js/app.js": {
-    "file": "assets/app-BaNbaLmd.js",
+    "file": "assets/app-BqazDAhx.js",
     "name": "app",
     "src": "resources/themes/frontend/assets/js/app.js",
     "isEntry": true,

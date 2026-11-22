@@ -17,10 +17,12 @@ class Login extends Component
     public string $email    = '';
     public string $password = '';
     public bool   $remember = false;
+    public string $recaptcha_token = '';
 
     public function login(): void
     {
         $this->validate([
+            'recaptcha_token' => [new \App\Rules\Recaptcha('user_login')],
             'email'    => 'required|email',
             'password' => 'required',
         ]);

@@ -210,7 +210,7 @@
                                     {{ __('Enter your details below to receive a custom itinerary and free planning support from our local experts.') }}
                                 </p>
 
-                                <form wire:submit.prevent="submitLead" class="space-y-3.5">
+                                <form wire:submit.prevent="getRecaptchaToken('calculator_lead').then(t => { $wire.set('recaptcha_token', t, false); $wire.submitLead(); })" class="space-y-3.5">
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label
@@ -239,6 +239,10 @@
                                         @error('phone') <span class="text-red-500 text-[10px] mt-1 block">{{ $message }}</span>
                                         @enderror
                                     </div>
+                                    @error('recaptcha_token')
+                                        <p class="text-red-500 text-xs mt-1 text-center bg-red-50 dark:bg-red-900/20 p-2 rounded border border-red-200 dark:border-red-800">{{ $message }}</p>
+                                    @enderror
+
                                     <button type="submit"
                                         class="w-full bg-[#fbb158] hover:bg-[#e09f4f] text-[#2E1F12] py-3 rounded-xl font-bold text-sm transition-all cursor-pointer border-none shadow-md">{{ __('Send Me My Free Proposal') }}</button>
                                 </form>

@@ -147,14 +147,20 @@ document.addEventListener('submit', function (e) {
         });
 
         const token = document.head.querySelector('meta[name="csrf-token"]');
+        const tokenPromise = (window.getRecaptchaToken) ? window.getRecaptchaToken('planning_submit') : Promise.resolve('');
         
-        fetch('/planning/submit', {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': token ? token.content : ''
-            },
-            body: formData
+        tokenPromise.then(recaptchaToken => {
+            if (recaptchaToken) {
+                formData.append('recaptcha_token', recaptchaToken);
+            }
+            return fetch('/planning/submit', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token ? token.content : ''
+                },
+                body: formData
+            });
         })
         .then(response => response.json())
         .then(data => {
@@ -199,14 +205,20 @@ document.addEventListener('submit', function (e) {
 
         const formData = new FormData(form);
         const token = document.head.querySelector('meta[name="csrf-token"]');
+        const tokenPromise = (window.getRecaptchaToken) ? window.getRecaptchaToken('newsletter_subscribe') : Promise.resolve('');
         
-        fetch('/newsletter/subscribe', {
-            method: 'POST',
-            headers: {
-                'X-Requested-With': 'XMLHttpRequest',
-                'X-CSRF-TOKEN': token ? token.content : ''
-            },
-            body: formData
+        tokenPromise.then(recaptchaToken => {
+            if (recaptchaToken) {
+                formData.append('recaptcha_token', recaptchaToken);
+            }
+            return fetch('/newsletter/subscribe', {
+                method: 'POST',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'X-CSRF-TOKEN': token ? token.content : ''
+                },
+                body: formData
+            });
         })
         .then(response => response.json())
         .then(data => {

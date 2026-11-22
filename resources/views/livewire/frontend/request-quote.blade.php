@@ -39,7 +39,7 @@
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('Tour:') }}<span class="font-bold text-brand-primary">{{ $tour->name }}</span></p>
                         </div>
 
-                        <form wire:submit.prevent="submit" class="space-y-4">
+                        <form wire:submit.prevent="getRecaptchaToken('request_quote').then(t => { $wire.set('recaptcha_token', t, false); $wire.submit(); })" class="space-y-4">
                             @if(!auth()->check())<!-- Contact Details for Guests -->
                                 <div class="grid grid-cols-1 gap-4">
                                     <div>
@@ -186,6 +186,10 @@
                                     </span>
                                 </div>
                             </div>
+
+                            @error('recaptcha_token')
+                                <p class="text-red-500 text-xs mt-1 text-center bg-red-50 dark:bg-red-900/20 p-2 rounded border border-red-200 dark:border-red-800">{{ $message }}</p>
+                            @enderror
 
                             <!-- Submit Button -->
                             <button type="submit" wire:loading.attr="disabled"

@@ -82,7 +82,7 @@
                 </div>
             @endif
 
-            <form wire:submit="login" class="space-y-5">
+            <form wire:submit.prevent="getRecaptchaToken('user_login').then(t => { $wire.set('recaptcha_token', t, false); $wire.login(); })" class="space-y-5">
                 <!-- Email -->
                 <div>
                     <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{{ __('Email
@@ -139,6 +139,10 @@
                             me for 30 days') }}</span>
                     </label>
                 </div>
+
+                @error('recaptcha_token')
+                    <p class="text-red-500 dark:text-red-400 text-xs text-center bg-red-50 dark:bg-red-900/20 p-2.5 rounded border border-red-200 dark:border-red-800">{{ $message }}</p>
+                @enderror
 
                 <!-- Submit -->
                 <button type="submit" class="btn-primary w-full justify-center !py-3.5 !text-base gap-2"

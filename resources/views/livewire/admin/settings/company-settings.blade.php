@@ -674,6 +674,53 @@
                     </label>
                 </div>
 
+                <div class="mt-6 pt-6 border-t border-gray-100 dark:border-gray-800">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-[3px] bg-amber-500/10 flex items-center justify-center text-amber-500">
+                            <x-icon name="shield-check" class="w-4 h-4" />
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 dark:text-white text-sm">{{ __('Google reCAPTCHA v3 (Anti-Bot & Spam Protection)') }}</h4>
+                            <p class="text-xs text-gray-400">{{ __('Protects public forms (registration, quotes, group join, contact, newsletter) seamlessly without annoying puzzle challenges.') }}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="flex items-start gap-3 cursor-pointer p-4 border border-gray-200 dark:border-gray-700 rounded-[3px] hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+                            <div class="pt-0.5">
+                                <input type="checkbox" wire:model="recaptcha_enabled" class="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-600 dark:focus:ring-indigo-600 dark:ring-offset-gray-800 focus:ring-2 dark:bg-gray-700 dark:border-gray-600">
+                            </div>
+                            <div>
+                                <span class="block text-sm font-semibold text-gray-900 dark:text-white">{{ __('Enable Google reCAPTCHA v3 Protection') }}</span>
+                                <span class="block text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('When enabled, all user forms will require a valid reCAPTCHA v3 verification token.') }}</span>
+                            </div>
+                        </label>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('reCAPTCHA Site Key') }}</label>
+                                <input type="text" wire:model="recaptcha_site_key" placeholder="e.g. 6Lxxxxxx..." class="form-input text-sm w-full font-mono">
+                                <p class="text-[11px] text-gray-400 mt-1">{{ __('Can also be configured via RECAPTCHA_SITE_KEY in .env') }}</p>
+                                @error('recaptcha_site_key') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('reCAPTCHA Secret Key') }}</label>
+                                <input type="password" wire:model="recaptcha_secret_key" placeholder="e.g. 6Lxxxxxx..." class="form-input text-sm w-full font-mono">
+                                <p class="text-[11px] text-gray-400 mt-1">{{ __('Can also be configured via RECAPTCHA_SECRET_KEY in .env') }}</p>
+                                @error('recaptcha_secret_key') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Minimum Pass Score (0.1 - 1.0)') }}</label>
+                            <input type="number" step="0.1" min="0.1" max="1.0" wire:model="recaptcha_score" class="form-input text-sm w-36">
+                            <p class="text-[11px] text-gray-400 mt-1">{{ __('Google default threshold is 0.5. Higher scores mean stricter human verification.') }}</p>
+                            @error('recaptcha_score') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+                </div>
+
                 <div class="flex justify-end pt-4">
                     <button type="submit" class="btn-primary" wire:loading.attr="disabled" wire:target="saveSecurity">
                         <x-icon name="check" class="w-4 h-4" wire:loading.remove wire:target="saveSecurity" />
