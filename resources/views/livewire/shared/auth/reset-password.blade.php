@@ -30,7 +30,7 @@
                     <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{{ __('Email Address') }}</label>
                     <div class="relative">
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                            <x-icon name="at-symbol" class="h-5 w-5 text-slate-400" />
+                            <x-icon name="envelope" class="h-5 w-5 text-slate-400" />
                         </div>
                         <input type="email" id="email" wire:model="email" class="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-[3px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm" readonly>
                     </div>
