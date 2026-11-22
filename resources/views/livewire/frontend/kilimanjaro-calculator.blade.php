@@ -210,7 +210,7 @@
                                     {{ __('Enter your details below to receive a custom itinerary and free planning support from our local experts.') }}
                                 </p>
 
-                                <form wire:submit.prevent="getRecaptchaToken('calculator_lead').then(t => { $wire.set('recaptcha_token', t, false); $wire.submitLead(); })" class="space-y-3.5">
+                                <form x-on:submit.prevent="window.getRecaptchaToken('calculator_lead').then(t => $wire.submitLead(t))" class="space-y-3.5">
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                         <div>
                                             <label

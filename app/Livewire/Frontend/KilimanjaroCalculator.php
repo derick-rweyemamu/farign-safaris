@@ -143,8 +143,12 @@ class KilimanjaroCalculator extends Component
         }
     }
 
-    public function submitLead()
+    public function submitLead(?string $recaptchaToken = null)
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $this->validate([
             'recaptcha_token' => [new \App\Rules\Recaptcha('calculator_lead')],
             'name' => 'required|string|max:255',

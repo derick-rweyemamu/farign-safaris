@@ -39,7 +39,7 @@
                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ __('Tour:') }}<span class="font-bold text-brand-primary">{{ $tour->name }}</span></p>
                         </div>
 
-                        <form wire:submit.prevent="getRecaptchaToken('request_quote').then(t => { $wire.set('recaptcha_token', t, false); $wire.submit(); })" class="space-y-4">
+                        <form x-on:submit.prevent="window.getRecaptchaToken('request_quote').then(t => $wire.submit(t))" class="space-y-4">
                             @if(!auth()->check())<!-- Contact Details for Guests -->
                                 <div class="grid grid-cols-1 gap-4">
                                     <div>

@@ -46,8 +46,12 @@ class JoinGroup extends Component
         $this->showModal = true;
     }
 
-    public function submit()
+    public function submit(?string $recaptchaToken = null)
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $maxSeatsRule = $this->groupTour->available_seats !== null ? '|max:' . $this->groupTour->available_seats : '';
         
         $this->validate([

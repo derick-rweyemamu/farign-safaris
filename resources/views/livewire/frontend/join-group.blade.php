@@ -61,7 +61,7 @@
                                 </p>
                             </div>
 
-                            <form wire:submit.prevent="getRecaptchaToken('join_group').then(t => { $wire.set('recaptcha_token', t, false); $wire.submit(); })" class="space-y-4">
+                            <form x-on:submit.prevent="window.getRecaptchaToken('join_group').then(t => $wire.submit(t))" class="space-y-4">
                                 <div class="grid grid-cols-1 gap-4">
                                     <!-- Full Name -->
                                     <div>

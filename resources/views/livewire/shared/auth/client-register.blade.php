@@ -22,7 +22,7 @@
         </div>
 
         <div class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-[3px] p-8 shadow-2xl">
-            <form wire:submit.prevent="getRecaptchaToken('client_register').then(t => { $wire.set('recaptcha_token', t, false); $wire.register(); })" class="space-y-4">
+            <form x-on:submit.prevent="window.getRecaptchaToken('client_register').then(t => $wire.register(t))" class="space-y-4">
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="sm:col-span-2">

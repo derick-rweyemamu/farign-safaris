@@ -82,7 +82,14 @@
                 </div>
             @endif
 
-            <form wire:submit.prevent="getRecaptchaToken('user_login').then(t => { $wire.set('recaptcha_token', t, false); $wire.login(); })" class="space-y-5">
+            @if($errors->has('email') || $errors->has('password') || $errors->has('recaptcha_token'))
+                <div class="mb-6 p-4 bg-red-50 dark:bg-red-500/10 border border-red-200 dark:border-red-500/20 rounded-[3px] text-red-600 dark:text-red-400 text-sm font-medium flex items-center gap-2">
+                    <x-icon name="exclamation-triangle" class="w-5 h-5 flex-shrink-0" />
+                    <span>{{ $errors->first('email') ?: ($errors->first('password') ?: $errors->first('recaptcha_token')) }}</span>
+                </div>
+            @endif
+
+            <form x-on:submit.prevent="window.getRecaptchaToken('user_login').then(t => $wire.login(t))" class="space-y-5">
                 <!-- Email -->
                 <div>
                     <label for="email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{{ __('Email
@@ -101,7 +108,7 @@
                 </div>
 
                 <!-- Password -->
-                <div>
+                <div x-data="{ showPassword: false }">
                     <div class="flex items-center justify-between mb-1.5">
                         <label for="password"
                             class="block text-sm font-medium text-slate-700 dark:text-slate-300">{{ __('Password') }}</label>
@@ -114,9 +121,20 @@
                         <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
                             <x-icon name="lock-closed" class="h-5 w-5 text-slate-400" />
                         </div>
-                        <input type="password" id="password" wire:model="password"
-                            class="w-full pl-11 pr-4 py-3 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-[3px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
+                        <input :type="showPassword ? 'text' : 'password'" id="password" wire:model="password"
+                            class="w-full pl-11 pr-11 py-3 bg-white dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-[3px] text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all shadow-sm"
                             placeholder="••••••••" autocomplete="current-password">
+                        <button type="button" @click="showPassword = !showPassword"
+                            class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none cursor-pointer"
+                            tabindex="-1"
+                            :title="showPassword ? 'Hide password' : 'Show password'">
+                            <span x-show="!showPassword" class="flex items-center">
+                                <x-icon name="eye" class="h-5 w-5" />
+                            </span>
+                            <span x-show="showPassword" x-cloak class="flex items-center">
+                                <x-icon name="eye-slash" class="h-5 w-5" />
+                            </span>
+                        </button>
                     </div>
                     @error('password')
                         <p class="text-red-500 dark:text-red-400 text-xs mt-1.5 font-medium">

@@ -37,8 +37,12 @@ class ClientRegister extends Component
         ];
     }
 
-    public function register(): void
+    public function register(?string $recaptchaToken = null): void
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $this->validate();
 
         $user = DB::transaction(function () {

@@ -118,7 +118,7 @@
                         </div>
                     </div>
                 @else
-                    <form wire:submit.prevent="getRecaptchaToken('submit_review').then(t => { $wire.set('recaptcha_token', t, false); $wire.submitReview(); })" class="space-y-3.5 text-xs">
+                    <form x-on:submit.prevent="window.getRecaptchaToken('submit_review').then(t => $wire.submitReview(t))" class="space-y-3.5 text-xs">
                         <!-- Rating Selector -->
                         <div>
                             <label class="block font-bold text-gray-300 mb-1.5">{{ __('Your Rating') }} *</label>

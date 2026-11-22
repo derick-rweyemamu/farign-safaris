@@ -14,8 +14,12 @@ class ForgotPassword extends Component
     public $email = '';
     public string $recaptcha_token = '';
 
-    public function sendResetLink()
+    public function sendResetLink(?string $recaptchaToken = null)
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $this->validate([
             'recaptcha_token' => [new \App\Rules\Recaptcha('forgot_password')],
             'email' => 'required|email|exists:users,email'

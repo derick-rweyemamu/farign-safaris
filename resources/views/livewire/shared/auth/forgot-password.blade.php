@@ -43,7 +43,7 @@
                 </div>
             @endif
 
-            <form wire:submit.prevent="getRecaptchaToken('forgot_password').then(t => { $wire.set('recaptcha_token', t, false); $wire.sendResetLink(); })" class="space-y-5">
+            <form x-on:submit.prevent="window.getRecaptchaToken('forgot_password').then(t => $wire.sendResetLink(t))" class="space-y-5">
                 <div>
                     <label for="email"
                         class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">{{ __('Email Address') }}</label>

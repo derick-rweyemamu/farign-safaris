@@ -81,8 +81,12 @@ class RequestQuote extends Component
         }
     }
 
-    public function submit()
+    public function submit(?string $recaptchaToken = null)
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $isLoggedIn = auth()->check();
 
         if ($isLoggedIn) {

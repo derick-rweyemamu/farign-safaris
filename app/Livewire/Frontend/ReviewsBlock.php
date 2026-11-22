@@ -86,8 +86,12 @@ class ReviewsBlock extends Component
         $this->submitSuccess = false;
     }
 
-    public function submitReview(): void
+    public function submitReview(?string $recaptchaToken = null): void
     {
+        if ($recaptchaToken) {
+            $this->recaptcha_token = $recaptchaToken;
+        }
+
         $this->validate([
             'recaptcha_token' => [new \App\Rules\Recaptcha('submit_review')],
             'newAuthorName' => 'required|string|max:255',
