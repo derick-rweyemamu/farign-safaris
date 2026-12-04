@@ -70,6 +70,52 @@
                 </div>
             @endif
 
+            {{-- Zone Filter (Expandable, scoped to selected countries) --}}
+            @if($zones->count() > 0)
+                <div x-data="{ zoneOpen: {{ !empty($selectedZones) ? 'true' : 'false' }} }"
+                    class="bg-white dark:bg-gray-900 rounded-[3px] border border-gray-100 dark:border-gray-800 shadow-sm p-5">
+                    <button type="button" @click="zoneOpen = !zoneOpen"
+                        class="w-full flex items-center justify-between text-left cursor-pointer group">
+                        <h3
+                            class="text-xs font-black uppercase tracking-widest text-gray-500 dark:text-gray-400 group-hover:text-brand-primary transition-colors flex items-center gap-2">
+                            <x-icon name="map-pin" class="w-3.5 h-3.5 text-brand-primary" />
+                            <span>{{ __('Filter by Zone') }}</span>
+                            @if(!empty($selectedZones))
+                                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-brand-light text-brand-primary">
+                                    {{ count($selectedZones) }}
+                                </span>
+                            @endif
+                        </h3>
+                        <x-icon name="chevron-down"
+                            class="w-4 h-4 text-gray-400 transition-transform duration-200"
+                            x-bind:class="zoneOpen ? 'rotate-180 text-brand-primary' : ''" />
+                    </button>
+
+                    <div x-show="zoneOpen" x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 -translate-y-1"
+                        x-transition:enter-end="opacity-100 translate-y-0"
+                        class="space-y-2 mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
+                        @foreach($zones as $zoneItem)
+                            <label class="flex items-center gap-3 cursor-pointer group">
+                                <div class="relative shrink-0 flex items-center">
+                                    <input type="checkbox" wire:click="toggleZone(@js($zoneItem->zone))"
+                                        @checked(in_array($zoneItem->zone, $selectedZones))
+                                        class="w-4 h-4 text-brand-primary dark:bg-gray-950 border-gray-300 dark:border-gray-800 focus:ring-brand-primary cursor-pointer rounded-[2px]">
+                                </div>
+                                <span
+                                    class="!text-sm text-gray-700 dark:text-gray-300 group-hover:text-brand-primary transition-colors font-medium">
+                                    {{ $zoneItem->zone }}
+                                </span>
+                                <span
+                                    class="ml-auto !text-xs text-gray-400 dark:text-gray-550 bg-gray-50 dark:bg-gray-950 px-2 py-0.5 rounded-full">
+                                    {{ $zoneItem->destination_count }}
+                                </span>
+                            </label>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+
             {{-- Reset Button --}}
             <button wire:click="clearFilters"
                 class="w-full py-3 px-5 rounded-[3px] border-2 border-gray-200 dark:border-gray-800 text-gray-600 dark:text-gray-400 font-bold text-sm hover:border-brand-primary hover:text-brand-primary transition-all duration-200 flex items-center justify-center gap-2">
@@ -91,7 +137,7 @@
         </div>
 
         {{-- Active filter tags --}}
-        @if(!empty($selectedCountries) || !empty(trim($search)))
+        @if(!empty($selectedCountries) || !empty($selectedZones) || !empty(trim($search)))
             <div class="flex flex-wrap gap-2 mb-5">
                 @foreach($countries->whereIn('id', $selectedCountries) as $activeCountry)
                     <span
@@ -99,6 +145,15 @@
                         <x-icon name="map" class="w-3 h-3" />
                         <span>{{ $activeCountry->name }}</span>
                         <button wire:click="toggleCountry({{ $activeCountry->id }})"
+                            class="ml-1 hover:text-brand-primary-hover">✕</button>
+                    </span>
+                @endforeach
+                @foreach($selectedZones as $activeZone)
+                    <span
+                        class="inline-flex items-center gap-1.5 bg-brand-light text-brand-primary text-xs font-bold px-3 py-1.5 rounded-full border border-brand-primary/20">
+                        <x-icon name="map-pin" class="w-3 h-3" />
+                        <span>{{ $activeZone }}</span>
+                        <button wire:click="toggleZone(@js($activeZone))"
                             class="ml-1 hover:text-brand-primary-hover">✕</button>
                     </span>
                 @endforeach

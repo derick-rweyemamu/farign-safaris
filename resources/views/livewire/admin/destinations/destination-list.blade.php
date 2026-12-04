@@ -40,6 +40,14 @@
                     <option value="active">{{ __('Active') }}</option>
                     <option value="inactive">{{ __('Inactive') }}</option>
                 </select>
+
+                <!-- Country filter -->
+                <select wire:model.live="countryFilter" class="form-input text-xs py-1.5 px-2 w-44">
+                    <option value="">{{ __('All Countries') }}</option>
+                    @foreach($filterCountries as $country)
+                        <option value="{{ $country->id }}">{{ $country->name }}</option>
+                    @endforeach
+                </select>
             </div>
 
             <!-- Search -->
@@ -201,6 +209,18 @@
                                 @if($selectedCountryId && $filteredCities->isEmpty())<p class="text-amber-500 text-xs mt-1">{{ __('No cities for this country.') }}</p>
                                 @endif
                                 @error('city_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
+                                    {{ __('Zone / Circuit') }} <span class="text-xs font-normal text-gray-400">({{ __('Optional') }})</span>
+                                </label>
+                                <input type="text" wire:model="zone" list="destination-zones-list" class="form-input" placeholder="{{ __('e.g. Northern Circuit (leave blank if none)') }}">
+                                <datalist id="destination-zones-list">
+                                    @foreach($existingZones as $z)
+                                        <option value="{{ $z }}">
+                                    @endforeach
+                                </datalist>
+                                @error('zone') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
                             
                         </div>

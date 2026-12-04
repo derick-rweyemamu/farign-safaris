@@ -34,6 +34,7 @@ class Destination extends Model implements HasMedia
 
     protected $fillable = [
         'city_id',
+        'zone',
         'name',
         'tagline',
         'slug',

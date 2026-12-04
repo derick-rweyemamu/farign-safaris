@@ -31,10 +31,14 @@ class DestinationList extends Component
     public $statusFilter = '';
 
     #[Url]
+    public $countryFilter = '';
+
+    #[Url]
     public int $perPage = 10;
 
     public $destination_id;
     public $city_id;
+    public $zone = '';
     public $selectedCountryId = '';
     public $filteredCities;
     public $name;
@@ -96,6 +100,11 @@ class DestinationList extends Component
         $this->resetPage();
     }
 
+    public function updatedCountryFilter()
+    {
+        $this->resetPage();
+    }
+
     public function updatedName($value)
     {
         $this->slug = Str::slug($value);
@@ -105,6 +114,7 @@ class DestinationList extends Component
     {
         $this->destination_id = null;
         $this->city_id = null;
+        $this->zone = '';
         $this->selectedCountryId = '';
         $this->filteredCities = collect();
         $this->name = '';
@@ -209,6 +219,7 @@ class DestinationList extends Component
         $destination = Destination::with('city.country', 'activities', 'animals')->findOrFail($id);
         $this->destination_id = $destination->id;
         $this->city_id = $destination->city_id;
+        $this->zone = $destination->zone ?? '';
 
         // Pre-populate country filter
         if ($destination->city && $destination->city->country) {
@@ -284,6 +295,7 @@ class DestinationList extends Component
         
         $this->validate([
             'city_id'                          => 'required|exists:cities,id',
+            'zone'                             => 'nullable|string|max:100',
             'name'                             => 'required|string|max:255',
             'tagline'                          => 'nullable|string|max:255',
             'slug'                             => [
@@ -322,6 +334,7 @@ class DestinationList extends Component
 
         $data = [
             'city_id'                          => $this->city_id,
+            'zone'                             => filled($this->zone) ? trim($this->zone) : null,
             'name'                             => $this->name,
             'tagline'                          => $this->tagline,
             'slug'                             => $this->slug,
@@ -473,26 +486,35 @@ class DestinationList extends Component
         $this->authorize('view destinations');
         
         $destinations = Destination::query()
-            ->with('city')
+            ->with('city.country')
             ->when($this->search, function ($query) {
-                $query->where('name', 'like', '%' . $this->search . '%')
-                    ->orWhere('description', 'like', '%' . $this->search . '%')
-                    ->orWhereHas('city', function($q) {
-                        $q->where('name', 'like', '%' . $this->search . '%');
-                    });
+                $query->where(function ($q) {
+                    $q->where('name', 'like', '%' . $this->search . '%')
+                        ->orWhere('description', 'like', '%' . $this->search . '%')
+                        ->orWhereHas('city', function ($cq) {
+                            $cq->where('name', 'like', '%' . $this->search . '%');
+                        });
+                });
             })
             ->when($this->statusFilter, function ($query) {
                 $status = $this->statusFilter === 'active' ? 1 : 0;
                 $query->where('is_active', $status);
             })
+            ->when($this->countryFilter, function ($query) {
+                $query->whereHas('city', function ($q) {
+                    $q->where('country_id', $this->countryFilter);
+                });
+            })
             ->orderBy('name', 'asc')
             ->paginate($this->perPage);
 
         return view('livewire.admin.destinations.destination-list', [
-            'destinations'   => $destinations,
-            'countries'      => Country::orderBy('name')->get(),
-            'allActivities'  => Activity::orderBy('name')->get(),
-            'allAnimals'     => Animal::orderBy('name')->get(),
+            'destinations'    => $destinations,
+            'countries'       => Country::orderBy('name')->get(),
+            'filterCountries' => Country::whereHas('cities.destinations')->orderBy('name')->get(),
+            'existingZones'   => Destination::whereNotNull('zone')->where('zone', '!=', '')->distinct()->orderBy('zone')->pluck('zone'),
+            'allActivities'   => Activity::orderBy('name')->get(),
+            'allAnimals'      => Animal::orderBy('name')->get(),
         ]);
     }
 }

@@ -14,15 +14,25 @@ class DestinationsIndex extends Component
     /** @var array<int> Selected country IDs for filtering */
     public array $selectedCountries = [];
 
+    /** @var array<string> Selected zones for filtering */
+    public array $selectedZones = [];
+
     /** @var string Text search query */
     public string $search = '';
 
     protected $queryString = [
         'selectedCountries' => ['as' => 'countries', 'except' => []],
+        'selectedZones'     => ['as' => 'zones',     'except' => []],
         'search'            => ['as' => 'q',         'except' => ''],
     ];
 
     public function updatedSelectedCountries(): void
+    {
+        $this->pruneSelectedZones();
+        $this->resetPage();
+    }
+
+    public function updatedSelectedZones(): void
     {
         $this->resetPage();
     }
@@ -42,12 +52,45 @@ class DestinationsIndex extends Component
         } else {
             $this->selectedCountries[] = $countryId;
         }
+        $this->pruneSelectedZones();
+        $this->resetPage();
+    }
+
+    protected function pruneSelectedZones(): void
+    {
+        if (empty($this->selectedZones) || empty($this->selectedCountries)) {
+            return;
+        }
+
+        $validZones = Destination::where('is_active', true)
+            ->where('show_on_page', true)
+            ->whereNotNull('zone')
+            ->where('zone', '!=', '')
+            ->whereHas('city.country', fn ($q) => $q->whereIn('countries.id', $this->selectedCountries))
+            ->distinct()
+            ->pluck('zone')
+            ->all();
+
+        $this->selectedZones = array_values(array_intersect($this->selectedZones, $validZones));
+    }
+
+    public function toggleZone(string $zone): void
+    {
+        if (in_array($zone, $this->selectedZones)) {
+            $this->selectedZones = array_values(array_filter(
+                $this->selectedZones,
+                fn ($z) => $z !== $zone
+            ));
+        } else {
+            $this->selectedZones[] = $zone;
+        }
         $this->resetPage();
     }
 
     public function clearFilters(): void
     {
         $this->selectedCountries = [];
+        $this->selectedZones = [];
         $this->search = '';
         $this->resetPage();
     }
@@ -63,6 +106,11 @@ class DestinationsIndex extends Component
             $query->whereHas('city.country', function ($q) {
                 $q->whereIn('countries.id', $this->selectedCountries);
             });
+        }
+
+        // Filter by zone
+        if (!empty($this->selectedZones)) {
+            $query->whereIn('zone', $this->selectedZones);
         }
 
         // Filter by search
@@ -85,11 +133,28 @@ class DestinationsIndex extends Component
               ->where('destinations.show_on_page', true);
         }])->orderBy('name')->get();
 
+        $zonesQuery = Destination::where('is_active', true)
+            ->where('show_on_page', true)
+            ->whereNotNull('zone')
+            ->where('zone', '!=', '');
+
+        if (!empty($this->selectedCountries)) {
+            $zonesQuery->whereHas('city.country', function ($q) {
+                $q->whereIn('countries.id', $this->selectedCountries);
+            });
+        }
+
+        $zones = $zonesQuery->selectRaw('zone, COUNT(*) as destination_count')
+            ->groupBy('zone')
+            ->orderBy('zone')
+            ->get();
+
         $totalCount = Destination::where('is_active', true)->where('show_on_page', true)->count();
 
         return view('livewire.frontend.destinations-index', [
             'destinations' => $destinations,
             'countries'    => $countries,
+            'zones'        => $zones,
             'totalCount'   => $totalCount,
         ]);
     }
