@@ -401,18 +401,11 @@
                     </p>
                 </div>
 
-                {{-- Animal grid: circular icon card + name + hover tooltip --}}
-                <div class="flex flex-wrap justify-center gap-5">
+                {{-- Animal grid: name-only card + hover photo tooltip --}}
+                <div class="flex flex-wrap justify-center gap-4">
                     @foreach($destination->animals as $animal)
                         <div
-                            class="w-[140px] sm:w-[160px] lg:w-[200px] group relative text-center flex flex-col items-center justify-center h-full gap-3 p-5 bg-white dark:bg-gray-900 rounded-[3px] border border-white/20 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-help">
-
-                            {{-- Icon pulled from the database --}}
-                            @if($animal->icon)<img src="{{ Storage::url($animal->icon) }}" alt="{{ $animal->name }}"
-                                class="w-14 h-14 object-contain transition-transform duration-500 group-hover:scale-110 flex-shrink-0">
-                            @else
-                                <x-icon name="heart" class="w-10 h-10 text-brand-primary" />
-                            @endif
+                            class="group relative text-center inline-flex items-center justify-center px-6 py-3.5 bg-white dark:bg-gray-900 rounded-[3px] border border-white/20 shadow-sm hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 cursor-help">
 
                             <span
                                 class="text-sm font-semibold text-gray-800 dark:text-gray-100 font-brand group-hover:text-brand-primary transition-colors leading-snug">
