@@ -127,7 +127,7 @@
                         <button type="button" @click="showPassword = !showPassword"
                             class="absolute inset-y-0 right-0 pr-4 flex items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 focus:outline-none cursor-pointer"
                             tabindex="-1"
-                            :title="showPassword ? 'Hide password' : 'Show password'">
+                            :title="{{ __('showPassword ?') }}"Hide password' : 'Show password'">
                             <span x-show="!showPassword" class="flex items-center">
                                 <x-icon name="eye" class="h-5 w-5" />
                             </span>

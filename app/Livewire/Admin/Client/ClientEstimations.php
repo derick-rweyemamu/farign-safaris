@@ -38,6 +38,10 @@ class ClientEstimations extends Component
 
     public function updateStatus($id, $status)
     {
+        if (!in_array($status, ['accepted', 'declined'], true)) {
+            abort(422, 'Invalid estimation status.');
+        }
+
         $client = auth()->user()->client;
         if (!$client) {
             abort(403);

@@ -12,16 +12,29 @@ namespace App\Traits;
  */
 trait HasLocaleTranslations
 {
-    public array $locales = ['en', 'fr', 'de', 'es', 'it', 'zh'];
+    public array $locales = ['en'];
     public string $activeLocaleTab = 'en';
     public array $names = [];
     public array $descriptions = [];
 
+    public function mountHasLocaleTranslations(): void
+    {
+        $codes = \App\Models\Language::getActiveCodes();
+        if (!empty($codes)) {
+            $this->locales = $codes;
+        }
+        $this->activeLocaleTab = \App\Models\Language::getDefaultCode();
+    }
+
     public function initLocaleTranslations(): void
     {
+        $codes = \App\Models\Language::getActiveCodes();
+        if (!empty($codes)) {
+            $this->locales = $codes;
+        }
         $this->names = array_fill_keys($this->locales, '');
         $this->descriptions = array_fill_keys($this->locales, '');
-        $this->activeLocaleTab = 'en';
+        $this->activeLocaleTab = \App\Models\Language::getDefaultCode();
     }
 
     /**

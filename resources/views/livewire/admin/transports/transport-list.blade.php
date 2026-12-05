@@ -170,8 +170,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Arusha to Serengeti Shuttle"
-                            descPlaceholder="Transport description..." />
+                            namePlaceholder="{{ __('e.g. Arusha to Serengeti Shuttle') }}"
+                            descPlaceholder="{{ __('Transport description...') }}" />
 
                         {{-- Slug --}}
                         <div>

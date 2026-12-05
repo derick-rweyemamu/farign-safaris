@@ -128,7 +128,7 @@
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
                             :hasDescription="false"
-                            namePlaceholder="e.g. Lion" />
+                            namePlaceholder="{{ __('e.g. Lion') }}" />
 
                         <div>
                             <x-admin.image-upload 

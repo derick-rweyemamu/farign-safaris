@@ -138,7 +138,7 @@
                             <div>
                                 <label class="block font-bold text-gray-300 mb-1">{{ __('Your Name') }} *</label>
                                 <input type="text" wire:model="newAuthorName"
-                                    placeholder="e.g. John & Sarah"
+                                    placeholder="{{ __('e.g. John & Sarah') }}"
                                     class="w-full px-3 py-2 bg-white/5 border border-white/15 rounded-[3px] text-white placeholder-gray-500 focus:outline-none focus:border-[#CA9A2E]" />
                                 @error('newAuthorName') <span class="text-red-400 text-[10px]">{{ $message }}</span> @enderror
                             </div>
@@ -146,7 +146,7 @@
                             <div>
                                 <label class="block font-bold text-gray-300 mb-1">{{ __('Country / Origin') }}</label>
                                 <input type="text" wire:model="newAuthorLocation"
-                                    placeholder="e.g. London, UK"
+                                    placeholder="{{ __('e.g. London, UK') }}"
                                     class="w-full px-3 py-2 bg-white/5 border border-white/15 rounded-[3px] text-white placeholder-gray-500 focus:outline-none focus:border-[#CA9A2E]" />
                             </div>
                         </div>
@@ -155,14 +155,14 @@
                             <div>
                                 <label class="block font-bold text-gray-300 mb-1">{{ __('Tour / Safari Type') }}</label>
                                 <input type="text" wire:model="newTripType"
-                                    placeholder="e.g. 7-Day Serengeti & Ngorongoro"
+                                    placeholder="{{ __('e.g. 7-Day Serengeti & Ngorongoro') }}"
                                     class="w-full px-3 py-2 bg-white/5 border border-white/15 rounded-[3px] text-white placeholder-gray-500 focus:outline-none focus:border-[#CA9A2E]" />
                             </div>
 
                             <div>
                                 <label class="block font-bold text-gray-300 mb-1">{{ __('Review Headline') }}</label>
                                 <input type="text" wire:model="newTitle"
-                                    placeholder="e.g. Unforgettable Safari Experience"
+                                    placeholder="{{ __('e.g. Unforgettable Safari Experience') }}"
                                     class="w-full px-3 py-2 bg-white/5 border border-white/15 rounded-[3px] text-white placeholder-gray-500 focus:outline-none focus:border-[#CA9A2E]" />
                             </div>
                         </div>

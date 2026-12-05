@@ -17,10 +17,13 @@ return Application::configure(basePath: dirname(__DIR__))
         // Trust only local reverse proxies (nginx, Laragon, shared hosting load balancers)
         // Change '127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16' to your specific
         // production proxy IP for maximum security.
-        $middleware->trustProxies(at: '*');
+        $middleware->trustProxies(
+            at: env('TRUSTED_PROXIES')
+                ? explode(',', env('TRUSTED_PROXIES'))
+                : ['127.0.0.1', '10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16']
+        );
         $middleware->validateCsrfTokens(except: [
             'webhooks/*',
-            'api/*',
         ]);
         $middleware->web(append: [
             \App\Http\Middleware\EnsureTwoFactorSetup::class,

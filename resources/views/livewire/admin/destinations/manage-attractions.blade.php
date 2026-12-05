@@ -86,7 +86,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         {{ __('Title (English)') }} <span class="text-red-500">*</span>
                     </label>
-                    <input type="text" wire:model="title.en" class="form-input w-full" placeholder="e.g. Ndutu Area">
+                    <input type="text" wire:model="title.en" class="form-input w-full" placeholder="{{ __('e.g. Ndutu Area') }}">
                     @error('title.en') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
                 </div>
                 
@@ -94,7 +94,7 @@
                     <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
                         {{ __('Content (English)') }}
                     </label>
-                    <textarea wire:model="content.en" rows="5" class="form-input w-full" placeholder="Description of the attraction..."></textarea>
+                    <textarea wire:model="content.en" rows="5" class="form-input w-full" placeholder="{{ __('Description of the attraction...') }}"></textarea>
                     @error('content.en') <span class="text-red-500 text-xs mt-1">{{ $message }}</span> @enderror
                 </div>
 

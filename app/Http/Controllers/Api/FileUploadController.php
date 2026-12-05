@@ -14,13 +14,22 @@ class FileUploadController extends Controller
      */
     public function store(Request $request)
     {
+        $user = $request->user();
+        if (!$user || ($user->client && $user->roles()->where('name', '!=', 'client')->doesntExist())) {
+            abort(403, 'Unauthorized.');
+        }
+
         $request->validate([
-            'file' => 'required|file|mimes:png,webp,jpg,jpeg,svg,mp4,mov,avi,webm|max:20480',
+            'file' => 'required|file|mimes:png,webp,jpg,jpeg,mp4,mov,avi,webm|max:20480',
             'folder' => 'nullable|string|max:100',
         ]);
 
         $file = $request->file('file');
-        $folder = $request->input('folder', 'uploads');
+        $rawFolder = (string) $request->input('folder', 'uploads');
+        $folder = trim(preg_replace('/[^a-zA-Z0-9\/_-]/', '', str_replace('..', '', $rawFolder)), '/');
+        if ($folder === '') {
+            $folder = 'uploads';
+        }
         
         // Clean original filename to preserve readable names
         $originalName = $file->getClientOriginalName();

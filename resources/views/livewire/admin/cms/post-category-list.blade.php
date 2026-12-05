@@ -139,8 +139,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Travel Guides"
-                            descPlaceholder="Category description..." />
+                            namePlaceholder="{{ __('e.g. Travel Guides') }}"
+                            descPlaceholder="{{ __('Category description...') }}" />
 
                         {{-- Slug --}}
                         <div>

@@ -54,6 +54,43 @@
         @endforeach
     </div>
 
+    <!-- Modules Status -->
+    @if(!empty($moduleStats))
+        <div class="bg-card rounded-[3px] p-5 shadow-sm border border-gray-100 dark:border-gray-800 animate-fade-in-up delay-150">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <h3 class="text-base font-semibold text-gray-900 dark:text-white">{{ __('Modules Status') }}</h3>
+                    <p class="text-xs text-gray-400">{{ __('Live totals across your safari, CRM, billing, and CMS modules') }}</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
+                @foreach($moduleStats as $module)
+                    <a href="{{ $module['route'] }}" wire:navigate
+                        class="group p-3.5 rounded-[3px] border border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/40 hover:border-brand-primary/50 hover:bg-white dark:hover:bg-gray-800/70 transition-all duration-200 flex flex-col justify-between gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-[3px] flex items-center justify-center {{ $module['color'] }}">
+                                <x-icon name="{{ $module['icon'] }}" class="w-4 h-4" />
+                            </span>
+                            <x-icon name="arrow-up-right" class="w-3.5 h-3.5 text-gray-300 group-hover:text-brand-primary transition-colors" />
+                        </div>
+                        <div>
+                            <p class="text-xl font-bold text-gray-900 dark:text-white leading-tight">
+                                {{ number_format($module['total']) }}
+                            </p>
+                            <p class="text-xs font-semibold text-gray-700 dark:text-gray-200 truncate mt-0.5">
+                                {{ $module['label'] }}
+                            </p>
+                            <p class="text-[11px] text-gray-400 truncate mt-0.5">
+                                {{ $module['sub'] }}
+                            </p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </div>
+    @endif
+
     <!-- Main Content Grid -->
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-5">
 

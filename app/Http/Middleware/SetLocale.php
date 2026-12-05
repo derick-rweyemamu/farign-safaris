@@ -15,12 +15,13 @@ class SetLocale
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $locale = session('locale', config('app.locale', 'en'));
+        $defaultLocale = \App\Models\Language::getDefaultCode();
+        $locale = session('locale', $defaultLocale);
 
-        if (array_key_exists($locale, config('locales.supported', []))) {
+        if (array_key_exists($locale, \App\Models\Language::getSupportedMap())) {
             app()->setLocale($locale);
         } else {
-            app()->setLocale('en');
+            app()->setLocale($defaultLocale);
         }
 
         return $next($request);

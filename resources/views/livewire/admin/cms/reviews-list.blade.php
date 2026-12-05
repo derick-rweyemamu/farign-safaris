@@ -68,7 +68,7 @@
         <div class="bg-card rounded-[3px] p-4 border border-gray-100 dark:border-gray-800 shadow-sm">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-[#00AA6C] uppercase tracking-wider">{{ __('TripAdvisor') }}</span>
-                <span class="text-xs font-black text-[#00AA6C]">TA</span>
+                <span class="text-xs font-black text-[#00AA6C]">{{ __('TA') }}</span>
             </div>
             <p class="text-2xl font-black text-gray-900 dark:text-white mt-2">{{ $stats['tripadvisor'] }}</p>
             <p class="text-xs text-gray-400 mt-0.5">{{ __('TripAdvisor') }}</p>
@@ -88,7 +88,7 @@
         <div class="bg-card rounded-[3px] p-4 border border-gray-100 dark:border-gray-800 shadow-sm">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">{{ __('SafariBookings') }}</span>
-                <span class="text-xs font-black text-amber-600">SB</span>
+                <span class="text-xs font-black text-amber-600">{{ __('SB') }}</span>
             </div>
             <p class="text-2xl font-black text-gray-900 dark:text-white mt-2">{{ $stats['safari_bookings'] }}</p>
             <p class="text-xs text-gray-400 mt-0.5">{{ __('SafariBookings') }}</p>
@@ -130,17 +130,11 @@
                         {{ __('All Platforms') }}
                     </button>
                     <button wire:click="$set('platformFilter', 'tripadvisor')"
-                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'tripadvisor' ? 'bg-[#00AA6C] text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
-                        TripAdvisor
-                    </button>
+                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'tripadvisor' ? 'bg-[#00AA6C] text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">{{ __('TripAdvisor') }}</button>
                     <button wire:click="$set('platformFilter', 'google')"
-                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'google' ? 'bg-[#4285F4] text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
-                        Google
-                    </button>
+                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'google' ? 'bg-[#4285F4] text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">{{ __('Google') }}</button>
                     <button wire:click="$set('platformFilter', 'safari_bookings')"
-                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'safari_bookings' ? 'bg-amber-600 text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">
-                        SafariBookings
-                    </button>
+                        class="px-2.5 py-1 font-semibold rounded-[2px] transition-all {{ $platformFilter === 'safari_bookings' ? 'bg-amber-600 text-white shadow-xs' : 'text-gray-500 hover:text-gray-700 dark:hover:text-gray-300' }}">{{ __('SafariBookings') }}</button>
                 </div>
 
                 <!-- Status Filter -->
@@ -175,7 +169,7 @@
                             <!-- Platform Icon -->
                             <td class="text-center align-middle">
                                 @if($review->platform === 'tripadvisor')
-                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#00AA6C]/10 text-[#00AA6C]" title="TripAdvisor">
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#00AA6C]/10 text-[#00AA6C]" title="{{ __('TripAdvisor') }}">
                                         <svg class="w-5 h-5" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                                             <circle cx="50" cy="50" r="50" fill="#00AA6C"/>
                                             <circle cx="50" cy="50" r="28" fill="white"/>
@@ -187,7 +181,7 @@
                                         </svg>
                                     </span>
                                 @elseif($review->platform === 'google')
-                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#4285F4]/10" title="Google Reviews">
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-[#4285F4]/10" title="{{ __('Google Reviews') }}">
                                         <svg class="w-5 h-5" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
                                             <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
                                             <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
@@ -196,13 +190,9 @@
                                         </svg>
                                     </span>
                                 @elseif($review->platform === 'safari_bookings')
-                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-600/10 text-amber-600 font-bold text-xs" title="SafariBookings">
-                                        SB
-                                    </span>
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-600/10 text-amber-600 font-bold text-xs" title="{{ __('SafariBookings') }}">{{ __('SB') }}</span>
                                 @else
-                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300 font-bold text-xs" title="Direct">
-                                        DIR
-                                    </span>
+                                    <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 text-gray-600 dark:bg-gray-800 dark:text-gray-300 font-bold text-xs" title="{{ __('Direct') }}">{{ __('DIR') }}</span>
                                 @endif
                             </td>
 
@@ -360,7 +350,7 @@
                 <div class="space-y-3">
                     <div>
                         <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-[#00AA6C] text-white text-[8px] flex items-center justify-center font-bold">TA</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-[#00AA6C] text-white text-[8px] flex items-center justify-center font-bold">{{ __('TA') }}</span>
                             {{ __('TripAdvisor Listing URL') }}
                         </label>
                         <input type="url" wire:model="tripadvisorUrl"
@@ -382,7 +372,7 @@
 
                     <div>
                         <label class="block text-xs font-bold text-gray-700 dark:text-gray-300 mb-1 flex items-center gap-1.5">
-                            <span class="w-3.5 h-3.5 rounded-full bg-amber-600 text-white text-[8px] flex items-center justify-center font-bold">SB</span>
+                            <span class="w-3.5 h-3.5 rounded-full bg-amber-600 text-white text-[8px] flex items-center justify-center font-bold">{{ __('SB') }}</span>
                             {{ __('SafariBookings Reviews URL') }}
                         </label>
                         <input type="url" wire:model="safaribookingsUrl"
@@ -396,13 +386,13 @@
                             <label class="block text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Google Place ID (Optional)') }}</label>
                             <input type="text" wire:model="googlePlaceId"
                                 class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px] text-gray-900 dark:text-white"
-                                placeholder="ChIJ..." />
+                                placeholder="{{ __('ChIJ...') }}" />
                         </div>
                         <div>
                             <label class="block text-[11px] font-semibold text-gray-600 dark:text-gray-400 mb-1">{{ __('Google Places API Key (Optional)') }}</label>
                             <input type="password" wire:model="googleApiKey"
                                 class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px] text-gray-900 dark:text-white"
-                                placeholder="AIzaSy..." />
+                                placeholder="{{ __('AIzaSy...') }}" />
                         </div>
                     </div>
                 </div>
@@ -442,10 +432,10 @@
                         </label>
                         <select wire:model="platform"
                             class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px]">
-                            <option value="tripadvisor">TripAdvisor</option>
-                            <option value="google">Google</option>
-                            <option value="safari_bookings">SafariBookings</option>
-                            <option value="direct">Direct</option>
+                            <option value="tripadvisor">{{ __('TripAdvisor') }}</option>
+                            <option value="google">{{ __('Google') }}</option>
+                            <option value="safari_bookings">{{ __('SafariBookings') }}</option>
+                            <option value="direct">{{ __('Direct') }}</option>
                         </select>
                     </div>
 
@@ -463,7 +453,7 @@
                         </label>
                         <input type="text" wire:model="author_name"
                             class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px]"
-                            placeholder="e.g. Maria & Karl" />
+                            placeholder="{{ __('e.g. Maria & Karl') }}" />
                         @error('author_name') <span class="text-red-500 text-[10px]">{{ $message }}</span> @enderror
                     </div>
 
@@ -473,7 +463,7 @@
                         </label>
                         <input type="text" wire:model="author_location"
                             class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px]"
-                            placeholder="e.g. Germany" />
+                            placeholder="{{ __('e.g. Germany') }}" />
                     </div>
 
                     <div>
@@ -490,7 +480,7 @@
                         </label>
                         <input type="text" wire:model="trip_type"
                             class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px]"
-                            placeholder="e.g. Couples, Family Safari" />
+                            placeholder="{{ __('e.g. Couples, Family Safari') }}" />
                     </div>
                 </div>
 
@@ -500,7 +490,7 @@
                     </label>
                     <input type="text" wire:model="title"
                         class="w-full px-3 py-1.5 text-xs bg-gray-50 dark:bg-gray-800/50 border border-gray-200 dark:border-gray-700 rounded-[3px]"
-                        placeholder="e.g. 15 Day East Africa Amazing Safari" />
+                        placeholder="{{ __('e.g. 15 Day East Africa Amazing Safari') }}" />
                 </div>
 
                 <div>

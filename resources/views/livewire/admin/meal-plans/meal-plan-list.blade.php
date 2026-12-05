@@ -174,8 +174,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Standard Breakfast"
-                            descPlaceholder="Meal plan description..." />
+                            namePlaceholder="{{ __('e.g. Standard Breakfast') }}"
+                            descPlaceholder="{{ __('Meal plan description...') }}" />
 
                         {{-- Slug --}}
                         <div>

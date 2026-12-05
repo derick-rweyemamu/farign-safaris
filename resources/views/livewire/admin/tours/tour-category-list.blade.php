@@ -215,7 +215,7 @@
                                     </label>
                                 @endif
                             </div>
-                            <input type="text" wire:model.live="slug" class="form-input" placeholder="budget-safari">
+                            <input type="text" wire:model.live="slug" class="form-input" placeholder="{{ __('budget-safari') }}">
                             @error('slug') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                         </div>
 

@@ -145,8 +145,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Lemosho Route"
-                            descPlaceholder="Brief details..." />
+                            namePlaceholder="{{ __('e.g. Lemosho Route') }}"
+                            descPlaceholder="{{ __('Brief details...') }}" />
 
                         {{-- Slug --}}
                         <div>

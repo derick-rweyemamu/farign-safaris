@@ -264,7 +264,7 @@
                                                     @endif
                                                 </p>
                                                 @if($activity->type !== 'status_change')
-                                                    <div class="mt-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 p-3 rounded-[3px] prose dark:prose-invert max-w-none">{!! $activity->content !!}</div>
+                                                    <div class="mt-2 text-sm text-gray-600 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/50 p-3 rounded-[3px] prose dark:prose-invert max-w-none">{!! \App\Services\HtmlSanitizerService::clean($activity->content) !!}</div>
                                                 @endif
                                             </div>
                                             <div class="text-right text-xs whitespace-nowrap text-gray-500 dark:text-gray-400 flex flex-col items-end gap-1">

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Invoice Expenses Report</title>
+    <title>{{ __('Invoice Expenses Report') }}</title>
     <style>
         * {
             box-sizing: border-box;

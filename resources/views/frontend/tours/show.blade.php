@@ -256,7 +256,7 @@
 
                             <div
                                 class="prose max-w-none text-gray-600 dark:text-gray-300 prose-headings:font-brand prose-a:text-brand-primary hover:prose-a:text-brand-primary-hover overflow-x-auto w-full font-lora text-base leading-relaxed">
-                                {!! $tour->description ?? '<p>No description provided for this tour yet.</p>' !!}
+                                {!! \App\Services\HtmlSanitizerService::clean($tour->description) ?: '<p>No description provided for this tour yet.</p>' !!}
                             </div>
 
                             {{-- Seasonal Months Section --}}
@@ -451,8 +451,7 @@
                                                 {{ __('Tour Class') }}
                                             </h4>
                                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5"><span
-                                                    class="font-semibold text-gray-800 dark:text-gray-200">{{ $tourClass }}:</span>
-                                                Hand-picked lodges and camps.</p>
+                                                    class="font-semibold text-gray-800 dark:text-gray-200">{{ $tourClass }}:</span>{{ __('Hand-picked lodges and camps.') }}</p>
                                         </div>
                                     </div>
 
@@ -467,7 +466,7 @@
                                                 {{ __('Group Type') }}
                                             </h4>
                                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5"><span
-                                                    class="font-semibold text-gray-800 dark:text-gray-200">Shared/Private:</span>
+                                                    class="font-semibold text-gray-800 dark:text-gray-200">{{ __('Shared/Private:') }}</span>
                                                 Max {{ $tour->max_guests ?? 6 }} people per vehicle.</p>
                                         </div>
                                     </div>
@@ -483,8 +482,7 @@
                                                 {{ __('Start Day') }}
                                             </h4>
                                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5"><span
-                                                    class="font-semibold text-gray-800 dark:text-gray-200">Daily:</span>
-                                                Flexible departures upon reservation.</p>
+                                                    class="font-semibold text-gray-800 dark:text-gray-200">{{ __('Daily:') }}</span>{{ __('Flexible departures upon reservation.') }}</p>
                                         </div>
                                     </div>
 
@@ -500,7 +498,7 @@
                                             </h4>
                                             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5"><span
                                                     class="font-semibold text-gray-800 dark:text-gray-200">Min
-                                                    {{ $tour->min_age ?? 5 }} Years:</span> Families warmly welcomed.</p>
+                                                    {{ $tour->min_age ?? 5 }} Years:</span>{{ __('Families warmly welcomed.') }}</p>
                                         </div>
                                     </div>
                                 </div>
@@ -564,7 +562,7 @@
 
                                                 <div
                                                     class="prose max-w-none text-gray-600 dark:text-gray-300 font-lora leading-relaxed text-[15px]">
-                                                    {!! $day->description !!}
+                                                    {!! \App\Services\HtmlSanitizerService::clean($day->description) !!}
                                                 </div>
 
                                                 {{-- Highlights card: Location, Meals, Accommodation --}}
@@ -695,12 +693,12 @@
 
                             <div
                                 class="bg-gray-50 dark:bg-gray-900/50 p-6 rounded-[3px] border border-gray-150 dark:border-gray-800 text-xs sm:text-sm text-gray-600 dark:text-gray-300 space-y-2">
-                                <p><strong>Per Person Pricing:</strong> All rates listed are in USD per person sharing
-                                    double/twin accommodation.</p>
-                                <p><strong>Solo Travel:</strong> Solo travelers can join; requires a minimum of
+                                <p><strong>{{ __('Per Person Pricing:') }}</strong>{{ __('All rates listed are in USD per person sharing
+                                    double/twin accommodation.') }}</p>
+                                <p><strong>{{ __('Solo Travel:') }}</strong> Solo travelers can join; requires a minimum of
                                     {{ $tour->min_guests ?? 2 }} people to operate.
                                 </p>
-                                <p><strong>Age Requirements:</strong> Children under
+                                <p><strong>{{ __('Age Requirements:') }}</strong> Children under
                                     {{ $tour->children_free_under_age ?? 6 }} travel free; discounted entrance applies for
                                     older children.
                                 </p>

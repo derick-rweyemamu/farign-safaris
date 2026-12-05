@@ -143,8 +143,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Budget"
-                            descPlaceholder="Tag description..." />
+                            namePlaceholder="{{ __('e.g. Budget') }}"
+                            descPlaceholder="{{ __('Tag description...') }}" />
 
                         {{-- Slug --}}
                         <div>

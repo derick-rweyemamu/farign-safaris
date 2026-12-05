@@ -60,7 +60,7 @@ Route::middleware(['auth'])->group(function () {
 });
 
 // ─── Admin Backend ───────────────────────────────────────────────────────────
-Route::middleware(['auth'])->prefix('admin')->group(function () {
+Route::middleware(['auth', \App\Http\Middleware\EnsureStaffAccess::class])->prefix('admin')->group(function () {
 
     // Direct file upload endpoint (bypasses Livewire upload-file to avoid WAF/ModSecurity 403)
     Route::post('/direct-upload', [\App\Http\Controllers\Api\FileUploadController::class, 'store'])->name('admin.direct-upload');
@@ -224,10 +224,10 @@ Route::middleware(['auth'])->prefix('admin')->group(function () {
     Route::get('/api/{type}/{id}/content', [\App\Http\Controllers\Api\PageContentController::class, 'show'])->name('api.content.show');
     Route::post('/api/{type}/{id}/content', [\App\Http\Controllers\Api\PageContentController::class, 'store'])->name('api.content.store');
 
-    // PDF Generation
-    Route::get('/cms/pdf/invoice/{invoice}', [App\Http\Controllers\Billing\PdfController::class, 'invoice'])->name('cms.pdf.invoice');
-    Route::get('/cms/pdf/estimate/{estimate}', [App\Http\Controllers\Billing\PdfController::class, 'estimate'])->name('cms.pdf.estimate');
-    Route::get('/cms/pdf/receipt/{invoice}', [App\Http\Controllers\Billing\PdfController::class, 'receipt'])->name('cms.pdf.receipt');
+    // PDF Generation (invoice, estimate, receipt also allow owning client via PdfController)
+    Route::get('/cms/pdf/invoice/{invoice}', [App\Http\Controllers\Billing\PdfController::class, 'invoice'])->withoutMiddleware([\App\Http\Middleware\EnsureStaffAccess::class])->name('cms.pdf.invoice');
+    Route::get('/cms/pdf/estimate/{estimate}', [App\Http\Controllers\Billing\PdfController::class, 'estimate'])->withoutMiddleware([\App\Http\Middleware\EnsureStaffAccess::class])->name('cms.pdf.estimate');
+    Route::get('/cms/pdf/receipt/{invoice}', [App\Http\Controllers\Billing\PdfController::class, 'receipt'])->withoutMiddleware([\App\Http\Middleware\EnsureStaffAccess::class])->name('cms.pdf.receipt');
     Route::get('/cms/pdf/itinerary/{itinerary}', [App\Http\Controllers\Billing\PdfController::class, 'itinerary'])->name('cms.pdf.itinerary');
     Route::get('/cms/pdf/profit-loss', [App\Http\Controllers\Billing\PdfController::class, 'profitLoss'])->name('cms.pdf.profit-loss');
     Route::get('/cms/excel/cost-sheet/{costSheet}', [App\Http\Controllers\Billing\ExcelController::class, 'costSheet'])->middleware('can:view cost sheets')->name('cms.excel.cost-sheet');
@@ -241,7 +241,7 @@ Route::post('/webhooks/meta-leads', [\App\Http\Controllers\Api\MetaLeadWebhookCo
 
 // Frontend Routes
 Route::get('/lang/{locale}', function ($locale) {
-    if (array_key_exists($locale, config('locales.supported', []))) {
+    if (array_key_exists($locale, \App\Models\Language::getSupportedMap())) {
         session(['locale' => $locale]);
     }
     return redirect()->back();

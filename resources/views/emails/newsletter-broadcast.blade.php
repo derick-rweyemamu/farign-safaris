@@ -112,10 +112,10 @@
             $settings = app(\App\Settings\GeneralSetting::class);
         @endphp
         <div class="footer">
-            <div class="social-title">Follow Us</div>
+            <div class="social-title">{{ __('Follow Us') }}</div>
             <div class="social-links">
                 @if($settings->facebook_url)
-                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Facebook">
+                    <a href="{{ $settings->facebook_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="{{ __('Facebook') }}">
                         <img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png" alt="Facebook" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; margin-top: -2px; border: 0; outline: none; text-decoration: none;">
                     </a>
                 @endif
@@ -125,12 +125,12 @@
                     </a>
                 @endif
                 @if($settings->instagram_url)
-                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="Instagram">
+                    <a href="{{ $settings->instagram_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="{{ __('Instagram') }}">
                         <img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new--v1.png" alt="Instagram" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; margin-top: -2px; border: 0; outline: none; text-decoration: none;">
                     </a>
                 @endif
                 @if($settings->youtube_url)
-                    <a href="{{ $settings->youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="YouTube">
+                    <a href="{{ $settings->youtube_url }}" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="{{ __('YouTube') }}">
                         <img src="https://img.icons8.com/ios-filled/50/ffffff/youtube-play.png" alt="YouTube" style="width: 16px; height: 16px; display: inline-block; vertical-align: middle; margin-top: -2px; border: 0; outline: none; text-decoration: none;">
                     </a>
                 @endif
@@ -143,10 +143,9 @@
                 </p>
             </div>
 
-            <p>
-                Don't want to receive this email? <a
-                    href="{{ route('newsletter.unsubscribe', ['token' => $subscriber->unsubscribe_token]) }}">Unsubscribe
-                    here</a>
+            <p>{{ __('Don\'t want to receive this email?') }}<a
+                    href="{{ route('newsletter.unsubscribe', ['token' => $subscriber->unsubscribe_token]) }}">{{ __('Unsubscribe
+                    here') }}</a>
             </p>
         </div>
     </div>

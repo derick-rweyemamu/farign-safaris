@@ -44,15 +44,18 @@ class MetaLeadWebhookController extends Controller
     {
         $settings = app(GeneralSetting::class);
 
-        // Verify SHA256 HMAC signature if App Secret is configured
-        if ($settings->meta_app_secret && $request->hasHeader('X-Hub-Signature-256')) {
-            $signatureHeader = $request->header('X-Hub-Signature-256');
-            $expectedSignature = 'sha256=' . hash_hmac('sha256', $request->getContent(), $settings->meta_app_secret);
+        // Require App Secret and valid SHA256 HMAC signature on all incoming webhook POSTs
+        $signatureHeader = $request->header('X-Hub-Signature-256');
+        if (empty($settings->meta_app_secret) || empty($signatureHeader)) {
+            Log::warning("Meta Lead Webhook rejected: missing app secret or X-Hub-Signature-256 header.");
+            return response()->json(['error' => 'Unauthorized'], 401);
+        }
 
-            if (!hash_equals($expectedSignature, $signatureHeader)) {
-                Log::warning("Meta Lead Webhook HMAC signature mismatch.");
-                return response()->json(['error' => 'Invalid signature'], 401);
-            }
+        $expectedSignature = 'sha256=' . hash_hmac('sha256', $request->getContent(), $settings->meta_app_secret);
+
+        if (!hash_equals($expectedSignature, $signatureHeader)) {
+            Log::warning("Meta Lead Webhook HMAC signature mismatch.");
+            return response()->json(['error' => 'Invalid signature'], 401);
         }
 
         $entries = $request->input('entry', []);

@@ -699,14 +699,14 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('reCAPTCHA Site Key') }}</label>
-                                <input type="text" wire:model="recaptcha_site_key" placeholder="e.g. 6Lxxxxxx..." class="form-input text-sm w-full font-mono">
+                                <input type="text" wire:model="recaptcha_site_key" placeholder="{{ __('e.g. 6Lxxxxxx...') }}" class="form-input text-sm w-full font-mono">
                                 <p class="text-[11px] text-gray-400 mt-1">{{ __('Can also be configured via RECAPTCHA_SITE_KEY in .env') }}</p>
                                 @error('recaptcha_site_key') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('reCAPTCHA Secret Key') }}</label>
-                                <input type="password" wire:model="recaptcha_secret_key" placeholder="e.g. 6Lxxxxxx..." class="form-input text-sm w-full font-mono">
+                                <input type="password" wire:model="recaptcha_secret_key" placeholder="{{ __('e.g. 6Lxxxxxx...') }}" class="form-input text-sm w-full font-mono">
                                 <p class="text-[11px] text-gray-400 mt-1">{{ __('Can also be configured via RECAPTCHA_SECRET_KEY in .env') }}</p>
                                 @error('recaptcha_secret_key') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
@@ -829,7 +829,7 @@
                     <!-- TripAdvisor -->
                     <div class="sm:col-span-2 p-4 rounded-[3px] bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 space-y-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-[#00AA6C] flex items-center justify-center text-white text-[10px] font-black">TA</span>
+                            <span class="w-6 h-6 rounded-full bg-[#00AA6C] flex items-center justify-center text-white text-[10px] font-black">{{ __('TA') }}</span>
                             <label class="text-sm font-bold text-gray-900 dark:text-white">{{ __('TripAdvisor Listing URL') }}</label>
                         </div>
                         <input type="url" wire:model="tripadvisor_url" class="form-input" placeholder="https://www.tripadvisor.com/Attraction_Review-...">
@@ -840,7 +840,7 @@
                     <!-- SafariBookings -->
                     <div class="sm:col-span-2 p-4 rounded-[3px] bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/40 space-y-2">
                         <div class="flex items-center gap-2">
-                            <span class="w-6 h-6 rounded-full bg-amber-600 flex items-center justify-center text-white text-[10px] font-black">SB</span>
+                            <span class="w-6 h-6 rounded-full bg-amber-600 flex items-center justify-center text-white text-[10px] font-black">{{ __('SB') }}</span>
                             <label class="text-sm font-bold text-gray-900 dark:text-white">{{ __('SafariBookings Operator Reviews URL') }}</label>
                         </div>
                         <input type="url" wire:model="safaribookings_url" class="form-input" placeholder="https://www.safaribookings.com/reviews/p... or https://www.safaribookings.com/operators/...">
@@ -861,14 +861,14 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Google Place ID (Optional)') }}</label>
-                                <input type="text" wire:model="google_place_id" class="form-input text-xs" placeholder="e.g. ChIJ...">
+                                <input type="text" wire:model="google_place_id" class="form-input text-xs" placeholder="{{ __('e.g. ChIJ...') }}">
                                 <p class="text-[10px] text-gray-400 mt-1">{{ __('Found in Google Maps Place ID Finder tool.') }}</p>
                                 @error('google_place_id') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>
 
                             <div>
                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Google Places API Key (Optional)') }}</label>
-                                <input type="password" wire:model="google_places_api_key" class="form-input text-xs" placeholder="AIzaSy...">
+                                <input type="password" wire:model="google_places_api_key" class="form-input text-xs" placeholder="{{ __('AIzaSy...') }}">
                                 <p class="text-[10px] text-gray-400 mt-1">{{ __('Allows 1-click official API review synchronization.') }}</p>
                                 @error('google_places_api_key') <p class="text-red-500 text-xs mt-1">{{ $message }}</p> @enderror
                             </div>

@@ -126,8 +126,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Wildlife Adventures"
-                            descPlaceholder="Category description..." />
+                            namePlaceholder="{{ __('e.g. Wildlife Adventures') }}"
+                            descPlaceholder="{{ __('Category description...') }}" />
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">{{ __('Slug') }} *</label>

@@ -360,12 +360,10 @@
             Rich Text Editor — double-click any text block to edit
         </span>
         <div class="rte-actions">
-            <button id="gjs-rte-apply" title="Apply changes">
-                <i class="fa-solid fa-check"></i> Apply
-            </button>
-            <button id="gjs-rte-cancel" title="Discard changes">
-                <i class="fa-solid fa-xmark"></i> Cancel
-            </button>
+            <button id="gjs-rte-apply" title="{{ __('Apply changes') }}">
+                <i class="fa-solid fa-check"></i>{{ __('Apply') }}</button>
+            <button id="gjs-rte-cancel" title="{{ __('Discard changes') }}">
+                <i class="fa-solid fa-xmark"></i>{{ __('Cancel') }}</button>
         </div>
     </div>
     <div id="gjs-rte-body">

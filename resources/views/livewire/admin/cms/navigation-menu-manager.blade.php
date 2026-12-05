@@ -52,9 +52,7 @@
                                     <span class="font-bold text-gray-900 dark:text-white">{{ $item->label }}</span>
                                     @if($item->is_mega_menu)
                                         <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#7d834a]/15 text-[#7d834a] border border-[#7d834a]/30">
-                                            <x-icon name="squares-plus" class="w-3 h-3" />
-                                            Mega Menu
-                                        </span>
+                                            <x-icon name="squares-plus" class="w-3 h-3" />{{ __('Mega Menu') }}</span>
                                     @endif
                                 </div>
                             </td>
@@ -320,7 +318,7 @@
                         {{-- Top Header Title --}}
                         <div>
                             <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Mega Menu Header Title') }}</label>
-                            <input type="text" wire:model="mega_menu_data.header_title" class="form-input text-sm" placeholder="e.g. Climb & Conquer">
+                            <input type="text" wire:model="mega_menu_data.header_title" class="form-input text-sm" placeholder="{{ __('e.g. Climb & Conquer') }}">
                         </div>
 
                         {{-- Columns Section Header & Add Toolbar --}}
@@ -405,7 +403,7 @@
                                         @if($cType === 'links')
                                             <div>
                                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Section Heading') }}</label>
-                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs" placeholder="e.g. Mount Kilimanjaro">
+                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs" placeholder="{{ __('e.g. Mount Kilimanjaro') }}">
                                             </div>
 
                                             <div class="space-y-2.5">
@@ -443,13 +441,13 @@
                                                                 <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-0.5">
                                                                     {{ __('Target URL') }}
                                                                 </label>
-                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $rIdx }}.url" class="form-input text-[11px] py-1 font-mono text-gray-600 dark:text-gray-400 w-full bg-white dark:bg-gray-800" placeholder="/kilimanjaro#marangu">
+                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $rIdx }}.url" class="form-input text-[11px] py-1 font-mono text-gray-600 dark:text-gray-400 w-full bg-white dark:bg-gray-800" placeholder="{{ __('/kilimanjaro#marangu') }}">
                                                             </div>
                                                             <div>
                                                                 <label class="block text-[10px] font-semibold text-gray-500 dark:text-gray-400 mb-0.5">
                                                                     {{ __('Badge') }}
                                                                 </label>
-                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $rIdx }}.badge" class="form-input text-[11px] py-1 w-full bg-white dark:bg-gray-800" placeholder="New">
+                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $rIdx }}.badge" class="form-input text-[11px] py-1 w-full bg-white dark:bg-gray-800" placeholder="{{ __('New') }}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -459,15 +457,15 @@
                                             <div class="pt-2 border-t border-gray-100 dark:border-gray-700">
                                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Bottom Button (Label & URL)') }}</label>
                                                 <div class="grid grid-cols-2 gap-1.5">
-                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_text" class="form-input text-xs" placeholder="View All Packages">
-                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_url" class="form-input text-xs" placeholder="/tours">
+                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_text" class="form-input text-xs" placeholder="{{ __('View All Packages') }}">
+                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_url" class="form-input text-xs" placeholder="{{ __('/tours') }}">
                                                 </div>
                                             </div>
 
                                         @elseif($cType === 'media_list')
                                             <div>
                                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Section Heading (Optional)') }}</label>
-                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs" placeholder="e.g. Featured Treks">
+                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs" placeholder="{{ __('e.g. Featured Treks') }}">
                                             </div>
 
                                             <div class="space-y-2.5">
@@ -496,20 +494,20 @@
                                                                 <x-icon name="tag" class="w-3 h-3 text-emerald-600" />
                                                                 {{ __('Card Title / Navigation Label *') }}
                                                             </label>
-                                                            <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.title" class="form-input text-xs py-1.5 w-full font-medium bg-white dark:bg-gray-800 border-emerald-200 dark:border-emerald-800" placeholder="e.g. Safari Seronera">
+                                                            <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.title" class="form-input text-xs py-1.5 w-full font-medium bg-white dark:bg-gray-800 border-emerald-200 dark:border-emerald-800" placeholder="{{ __('e.g. Safari Seronera') }}">
                                                         </div>
                                                         <div>
                                                             <label class="block text-[10px] font-semibold text-gray-500 mb-0.5">{{ __('Subtitle / Duration') }}</label>
-                                                            <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.subtitle" class="form-input text-xs py-1 w-full bg-white dark:bg-gray-800" placeholder="e.g. 5 Days • Wildlife Trek">
+                                                            <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.subtitle" class="form-input text-xs py-1 w-full bg-white dark:bg-gray-800" placeholder="{{ __('e.g. 5 Days • Wildlife Trek') }}">
                                                         </div>
                                                         <div class="grid grid-cols-2 gap-2">
                                                             <div>
                                                                 <label class="block text-[10px] font-semibold text-gray-500 mb-0.5">{{ __('Image URL') }}</label>
-                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.image" class="form-input text-[10px] py-1 font-mono w-full bg-white dark:bg-gray-800" placeholder="/images/...">
+                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.image" class="form-input text-[10px] py-1 font-mono w-full bg-white dark:bg-gray-800" placeholder="{{ __('/images/...') }}">
                                                             </div>
                                                             <div>
                                                                 <label class="block text-[10px] font-semibold text-gray-500 mb-0.5">{{ __('Target URL') }}</label>
-                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.url" class="form-input text-[10px] py-1 font-mono w-full bg-white dark:bg-gray-800" placeholder="/safari">
+                                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.items.{{ $mIdx }}.url" class="form-input text-[10px] py-1 font-mono w-full bg-white dark:bg-gray-800" placeholder="{{ __('/safari') }}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -519,17 +517,17 @@
                                         @elseif($cType === 'promo')
                                             <div>
                                                 <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ __('Card Heading / Label') }}</label>
-                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="Card Title">
+                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.title" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="{{ __('Card Title') }}">
                                             </div>
                                             <div>
                                                 <label class="block text-[11px] font-semibold text-gray-500 mb-0.5">{{ __('Promo Image URL') }}</label>
-                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.image" class="form-input text-[10px] py-1 font-mono bg-white dark:bg-gray-800" placeholder="/images/mega-menu/...">
+                                                <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.image" class="form-input text-[10px] py-1 font-mono bg-white dark:bg-gray-800" placeholder="{{ __('/images/mega-menu/...') }}">
                                             </div>
                                             <div>
                                                 <label class="block text-[11px] font-semibold text-gray-500 mb-0.5">{{ __('CTA Button Text & URL') }}</label>
                                                 <div class="grid grid-cols-2 gap-1.5">
-                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_text" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="Explore">
-                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_url" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="/page">
+                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_text" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="{{ __('Explore') }}">
+                                                    <input type="text" wire:model="mega_menu_data.columns.{{ $colIdx }}.btn_url" class="form-input text-xs bg-white dark:bg-gray-800" placeholder="{{ __('/page') }}">
                                                 </div>
                                             </div>
                                             <div>

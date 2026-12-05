@@ -767,12 +767,12 @@
                     @if($viewingInvoice->notes || $viewingInvoice->terms)<div class="grid grid-cols-2 gap-8 pt-8 border-t border-gray-100 dark:border-gray-800">
                             @if($viewingInvoice->notes)<div>
                                     <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{{ __('Notes') }}</h4>
-                                    <div class="text-sm text-gray-600 dark:text-gray-400 prose dark:prose-invert max-w-none">{!! $viewingInvoice->notes !!}</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400 prose dark:prose-invert max-w-none">{!! \App\Services\HtmlSanitizerService::clean($viewingInvoice->notes) !!}</div>
                                 </div>
                             @endif
                             @if($viewingInvoice->terms)<div>
                                     <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-2">{{ __('Terms & Conditions') }}</h4>
-                                    <div class="text-sm text-gray-600 dark:text-gray-400 prose dark:prose-invert max-w-none">{!! $viewingInvoice->terms !!}</div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400 prose dark:prose-invert max-w-none">{!! \App\Services\HtmlSanitizerService::clean($viewingInvoice->terms) !!}</div>
                                 </div>
                             @endif
                         </div>

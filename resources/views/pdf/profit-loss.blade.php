@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Profit & Loss Report</title>
+    <title>{{ __('Profit & Loss Report') }}</title>
     <style>
         * {
             box-sizing: border-box;

@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>General Expenses Report</title>
+    <title>{{ __('General Expenses Report') }}</title>
     <style>
         * {
             box-sizing: border-box;

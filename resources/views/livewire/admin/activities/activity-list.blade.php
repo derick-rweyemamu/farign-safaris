@@ -162,8 +162,8 @@
                         <x-admin.locale-tabs
                             :locales="$locales"
                             :activeLocaleTab="$activeLocaleTab"
-                            namePlaceholder="e.g. Balloon Safari Over Serengeti"
-                            descPlaceholder="Activity description..." />
+                            namePlaceholder="{{ __('e.g. Balloon Safari Over Serengeti') }}"
+                            descPlaceholder="{{ __('Activity description...') }}" />
 
                         <!-- Image Upload / Library Picker -->
                         <div>

@@ -38,9 +38,10 @@
     <!-- Right section -->
     <div class="flex items-center gap-2">
         @php
-            $adminLocale = session('locale', config('app.locale', 'en'));
-            $supportedLocales = config('locales.supported', []);
-            $currentAdminLocaleData = $supportedLocales[$adminLocale] ?? ['label' => 'ENGLISH', 'flag_img' => 'gb.png'];
+            $defaultLocale = \App\Models\Language::getDefaultCode();
+            $adminLocale = session('locale', $defaultLocale);
+            $supportedLocales = \App\Models\Language::getSupportedMap();
+            $currentAdminLocaleData = $supportedLocales[$adminLocale] ?? $supportedLocales[$defaultLocale] ?? ['label' => strtoupper($defaultLocale), 'flag_img' => 'gb.png'];
         @endphp
         <!-- Admin Content Language Switcher -->
         <div class="relative" x-data="{ adminLangOpen: false }" @click.away="adminLangOpen = false">
